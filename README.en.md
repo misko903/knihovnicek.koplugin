@@ -21,8 +21,8 @@ What it does:
 - **Delete expired books** – deletes the files of loans whose term has ended
   (with **Settings → Delete expired books automatically** turned on, it does
   this by itself whenever the file browser opens),
-- **Search the library catalogue** – finds e-books (by title or author) in
-  the catalogue at katalog.tsk.sk and borrows them with one tap.
+- **Search the library catalogue** (optional extra) – finds e-books (by title
+  or author) in the catalogue at katalog.tsk.sk and borrows them with one tap.
 
 The interface is available in Slovak, Czech and English, following the
 KOReader language.
@@ -61,19 +61,21 @@ In **Knihovníček → Settings** enter:
 | Palmknihy e-mail / password | login to your Palmknihy account (needed for loans and downloads) |
 | Download folder | `Knihovnicek` in KOReader's home folder by default |
 | Library | the catalogue used for searching and borrowing (VKMR in Trenčín by default) |
-| Library password | password for the library catalogue (needed for searching and borrowing); the login name is taken from the Palmknihy e-mail, so the e-mail must be the same in the library and in Palmknihy |
+| Library password | optional password for the library catalogue (needed only for searching the catalogue and borrowing from it); the login name is taken from the Palmknihy e-mail, so the e-mail must be the same in the library and in Palmknihy |
 
-> **Important:** without the library catalogue password the plugin cannot
-> search for books. Downloading books you have already borrowed only needs
-> your Palmknihy login and works without the catalogue login.
+> **The catalogue password is optional.** Searching the library is just an
+> extra: without the password the plugin cannot search, but downloading your
+> loans works normally and only needs your Palmknihy login.
 
 Your credentials are stored as plain text in `knihovnicek.lua` in KOReader's
 settings folder.
 
 ## How to borrow e-books
 
-Instructions for registering and borrowing e-books (including linking your
-library account with Palmknihy) can be found on your library's website.
+You can borrow an e-book directly on your library's website – the plugin then
+downloads the loan to your e-reader by itself. Instructions for registering
+and borrowing e-books (including linking your library account with Palmknihy)
+can be found on your library's website.
 
 ## Limitations
 

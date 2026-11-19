@@ -21,8 +21,8 @@ z čítačky.
 - **Zmazať prepadnuté knihy** – zmaže súbory výpožičiek, ktorým skončila lehota
   (po zapnutí **Nastavenia → Mazať prepadnuté knihy automaticky** to robí sám
   vždy, keď sa otvorí prehliadač súborov),
-- **Hľadať v katalógu knižnice** – vyhľadá e-knihy (podľa názvu aj autora)
-  v katalógu katalog.tsk.sk a jedným ťuknutím ich vypožičia.
+- **Hľadať v katalógu knižnice** (doplnok, nie je povinný) – vyhľadá e-knihy
+  (podľa názvu aj autora) v katalógu katalog.tsk.sk a jedným ťuknutím ich vypožičia.
 
 Rozhranie je v slovenčine, češtine a angličtine podľa jazyka KOReaderu.
 
@@ -58,19 +58,21 @@ V menu **Knihovníček → Nastavenia** zadajte:
 | E-mail / heslo Palmknihy | prihlásenie do účtu Palmknihy (potrebné pre výpožičky a sťahovanie) |
 | Priečinok pre stiahnuté knihy | predvolene `Knihovnicek` v domovskom priečinku KOReaderu |
 | Knižnica | katalóg, v ktorom sa hľadá a požičiava (predvolene VKMR v Trenčíne) |
-| Heslo do katalógu | heslo do katalógu knižnice (potrebné na vyhľadávanie a požičiavanie); prihlasovacie meno sa preberá z e-mailu Palmknihy, preto musí byť e-mail v knižnici a v Palmknihy rovnaký |
+| Heslo do katalógu | nepovinné heslo do katalógu knižnice (potrebné len na vyhľadávanie v katalógu a požičiavanie z neho); prihlasovacie meno sa preberá z e-mailu Palmknihy, preto musí byť e-mail v knižnici a v Palmknihy rovnaký |
 
-> **Dôležité:** bez zadaného hesla do katalógu knižnice plugin
-> nevie vyhľadávať knihy. Na sťahovanie už vypožičaných kníh stačí
-> prihlásenie do Palmknihy, tie fungujú aj bez prihlásenia do katalógu.
+> **Heslo do katalógu je nepovinné.** Vyhľadávanie v knižnici je len doplnok:
+> bez hesla do katalógu plugin nevie vyhľadávať, no sťahovanie vypožičaných
+> kníh funguje normálne a stačí k nemu prihlásenie do Palmknihy.
 
 Údaje sa ukladajú v súbore `knihovnicek.lua` v priečinku nastavení KOReaderu
 ako obyčajný text.
 
 ## Ako sa požičiavajú e-knihy
 
-Návod na registráciu a požičiavanie e-kníh (vrátane prepojenia
-knižničného účtu s Palmknihy) nájdete na webovej stránke vašej knižnice.
+E-knihu si môžete požičať priamo na webovej stránke svojej knižnice – plugin
+potom výpožičku sama stiahne do čítačky. Návod na registráciu a požičiavanie
+e-kníh (vrátane prepojenia knižničného účtu s Palmknihy) nájdete na webovej
+stránke vašej knižnice.
 
 ## Obmedzenia
 
