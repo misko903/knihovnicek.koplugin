@@ -1,4 +1,4 @@
-# Knihovníček pro KOReader
+# Knihovníček.koplugin pro KOReader
 
 [Slovensky](README.md) · **Česky** · [English](README.en.md)
 
@@ -9,9 +9,10 @@ a mějte je ve čtečce na jedno ťuknutí – bez počítače, bez kabelu, bez
 přeposílání souborů. Výpůjčky se stáhnou rovnou do KOReaderu a po uplynutí
 lhůty se samy uklidí.
 
-Knihovníček je samostatný plugin pro [KOReader](https://koreader.rocks/). Nepotřebuje
+Knihovníček.koplugin je samostatný plugin pro [KOReader](https://koreader.rocks/). Nepotřebuje
 žádný server ani počítač: s Palmknihy a katalogem knihovny komunikuje přímo
-ze čtečky.
+ze čtečky. Pokud máte čtečku PocketBook a KOReader nepoužíváte, je tu i samostatná
+aplikace [Knihovníček pro PocketBook](https://github.com/misko903/knihovnicek).
 
 Co umí:
 
@@ -58,7 +59,7 @@ V menu **Knihovníček → Nastavení** zadejte:
 | E-mail / heslo Palmknihy | přihlášení do účtu Palmknihy (potřebné pro výpůjčky a stahování) |
 | Složka pro stažené knihy | ve výchozím nastavení `Knihovnicek` v domovské složce KOReaderu |
 | Knihovna | katalog, ve kterém se hledá a půjčuje (výchozí VKMR v Trenčíně) |
-| Heslo do knihovny | nepovinné heslo do katalogu knihovny (potřebné jen pro vyhledávání v katalogu a půjčování z něj); přihlašovací jméno se přebírá z e-mailu Palmknihy, proto musí být e-mail v knihovně a v Palmknihy stejný |
+| Heslo do knihovny | nepovinné heslo do katalogu knihovny (potřebné jen pro vyhledávání v katalogu a půjčování z něj, ke stahování knih není nutné); přihlašovací jméno se přebírá z e-mailu Palmknihy, proto musí být e-mail v knihovně a v Palmknihy stejný |
 
 > **Heslo do katalogu je nepovinné.** Vyhledávání v knihovně je jen doplněk:
 > bez hesla do katalogu plugin neumí vyhledávat, ale stahování vypůjčených
@@ -79,7 +80,6 @@ vaší knihovny.
 Plugin zatím:
 
 - pracuje jen s e-knihami (audioknihy KOReader nepřehrává),
-- z EPUB neodstraňuje stránku se sociálním DRM,
 - hledá a půjčuje jen v katalozích na katalog.tsk.sk (ne v Městské
   knihovně v Bratislavě).
 

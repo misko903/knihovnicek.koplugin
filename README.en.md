@@ -1,4 +1,4 @@
-# Knihovníček for KOReader
+# Knihovníček.koplugin for KOReader
 
 [Slovensky](README.md) · [Česky](README.cs.md) · **English**
 
@@ -9,9 +9,10 @@ them on your e-reader with a single tap – no computer, no cable, no copying
 files around. Loans are downloaded straight into KOReader and tidied up
 automatically once they expire.
 
-Knihovníček is a standalone plugin for [KOReader](https://koreader.rocks/). It needs
+Knihovníček.koplugin is a standalone plugin for [KOReader](https://koreader.rocks/). It needs
 no server or computer: it talks to Palmknihy and the library catalogue
-directly from the e-reader.
+directly from the e-reader. If you have a PocketBook and don't use KOReader,
+there is also a standalone app, [Knihovníček for PocketBook](https://github.com/misko903/knihovnicek).
 
 What it does:
 
@@ -61,7 +62,7 @@ In **Knihovníček → Settings** enter:
 | Palmknihy e-mail / password | login to your Palmknihy account (needed for loans and downloads) |
 | Download folder | `Knihovnicek` in KOReader's home folder by default |
 | Library | the catalogue used for searching and borrowing (VKMR in Trenčín by default) |
-| Library password | optional password for the library catalogue (needed only for searching the catalogue and borrowing from it); the login name is taken from the Palmknihy e-mail, so the e-mail must be the same in the library and in Palmknihy |
+| Library password | optional password for the library catalogue (needed only for searching the catalogue and borrowing from it, not required for downloading books); the login name is taken from the Palmknihy e-mail, so the e-mail must be the same in the library and in Palmknihy |
 
 > **The catalogue password is optional.** Searching the library is just an
 > extra: without the password the plugin cannot search, but downloading your
@@ -82,7 +83,6 @@ can be found on your library's website.
 The plugin currently:
 
 - handles e-books only (KOReader does not play audiobooks),
-- does not remove the social-DRM page from EPUBs,
 - searches and borrows only in catalogues at katalog.tsk.sk (not in the
   Bratislava City Library).
 

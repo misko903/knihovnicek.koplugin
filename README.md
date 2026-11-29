@@ -1,4 +1,4 @@
-# Knihovníček pre KOReader
+# Knihovníček.koplugin pre KOReader
 
 **Slovensky** · [Česky](README.cs.md) · [English](README.en.md)
 
@@ -9,9 +9,10 @@ a majte ich v čítačke na jedno ťuknutie – bez počítača, bez kábla, bez
 preposielania súborov. Výpožičky sa stiahnu rovno do KOReaderu a po vypršaní
 lehoty sa samy upratajú.
 
-Knihovníček je samostatný plugin pre [KOReader](https://koreader.rocks/). Nepotrebuje
+Knihovníček.koplugin je samostatný plugin pre [KOReader](https://koreader.rocks/). Nepotrebuje
 žiadny server ani počítač: s Palmknihy a katalógom knižnice komunikuje priamo
-z čítačky.
+z čítačky. Ak máte čítačku PocketBook a KOReader nepoužívate, je tu aj samostatná
+aplikácia [Knihovníček pre PocketBook](https://github.com/misko903/knihovnicek).
 
 Čo vie:
 
@@ -58,7 +59,7 @@ V menu **Knihovníček → Nastavenia** zadajte:
 | E-mail / heslo Palmknihy | prihlásenie do účtu Palmknihy (potrebné pre výpožičky a sťahovanie) |
 | Priečinok pre stiahnuté knihy | predvolene `Knihovnicek` v domovskom priečinku KOReaderu |
 | Knižnica | katalóg, v ktorom sa hľadá a požičiava (predvolene VKMR v Trenčíne) |
-| Heslo do katalógu | nepovinné heslo do katalógu knižnice (potrebné len na vyhľadávanie v katalógu a požičiavanie z neho); prihlasovacie meno sa preberá z e-mailu Palmknihy, preto musí byť e-mail v knižnici a v Palmknihy rovnaký |
+| Heslo do katalógu | nepovinné heslo do katalógu knižnice (potrebné len na vyhľadávanie v katalógu a požičiavanie z neho, na sťahovanie kníh nie je nutné); prihlasovacie meno sa preberá z e-mailu Palmknihy, preto musí byť e-mail v knižnici a v Palmknihy rovnaký |
 
 > **Heslo do katalógu je nepovinné.** Vyhľadávanie v knižnici je len doplnok:
 > bez hesla do katalógu plugin nevie vyhľadávať, no sťahovanie vypožičaných
@@ -79,7 +80,6 @@ stránke vašej knižnice.
 Plugin zatiaľ:
 
 - pracuje len s e-knihami (audioknihy KOReader neprehráva),
-- z EPUB neodstraňuje stranu so sociálnym DRM,
 - hľadá a požičiava len v katalógoch na katalog.tsk.sk (nie v Mestskej
   knižnici v Bratislave).
 
