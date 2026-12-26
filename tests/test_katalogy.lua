@@ -299,6 +299,15 @@ for answer, result in pairs({ [LOGIN_WINDOW] = "login", [LENT] = "ok", [REFUSED]
     ["$('#a').replaceWith('<textarea>Po úspešnom vypožičaní</textarea>');"] = "unknown" }) do
     eq(Dw.classifyLoan(answer), result, "answer " .. answer:sub(1, 50))
 end
+-- what Mestská knižnica v Bratislave really answers (the texts are from the log of the PocketBook application)
+local ORDERED = "$('#w').replaceWith('<div>Objednávka prebehla úspešne. V prípade, že v službe Palmknihy nemáte "
+    .. "registrované používateľské konto, vytvorte si ho.</div>');"
+local ALREADY = "$('#w').replaceWith('<div>Palmknihy.cz Objednávka knihy prostredníctvom služby Palmknihy.cz "
+    .. "Tento titul už máte vypožičaný</div>');"
+eq(Dw.classifyLoan(ORDERED), "ok", "ordered in Bratislava")
+eq(Dw.classifyLoan(ALREADY), "refused", "already borrowed in Bratislava")
+eq(select(2, Dw.classifyLoan(ALREADY)), "Tento titul už máte vypožičaný", "already borrowed: only the reason")
+eq(Dw.classifyLoan('alert("Objednávka prebehla neúspešne.");'), "unknown", "not successful")
 eq(select(2, Dw.classifyLoan(REFUSED)), REASON, "only the reason")
 eq(select(2, Dw.classifyLoan(LENT)), "E-kniha bola úspešne požičaná.", "message")
 

@@ -323,6 +323,7 @@ local function any(s, words)
 end
 
 local REFUSAL = "nie je možné uskutočniť"
+local ALREADY = "Tento titul už máte vypožičaný" -- Bratislava, in the window with the terms
 
 --- Answer to loanBody or sendBody: "ok", "login", "refused" or "unknown", and the text for the reader. Only words
 --- about success are ok and only the known refusal is refused.
@@ -340,9 +341,12 @@ function Dw.classifyLoan(body)
         end
     end
     local low = message:lower()
-    if any(low, { "úspešne ", "Úspešne ", "úspešnom vypožičaní", "úspešná" }) then
+    if any(low, { "úspešne", "Úspešne", "úspešnom vypožičaní", "úspešná" }) then
         local bad = any(low, { "neúspešn", "nepodaril", "chyb", "nie je", "nemôže" })
         return bad and "unknown" or "ok", message
+    end
+    if contains(message, ALREADY) then
+        return "refused", ALREADY
     end
     if not contains(low, REFUSAL) then
         return "unknown", message
