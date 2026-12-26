@@ -63,6 +63,7 @@ function Http.fileSink(fh)
 end
 
 --- opts: url, method, headers, body, form (table, sent urlencoded), sink,
+--- type (content type of body),
 --- redirect (default true), timeout, total_timeout (seconds).
 --- Returns {code, headers, body} or nil, error message.
 function Http.request(session, opts)
@@ -74,6 +75,9 @@ function Http.request(session, opts)
     if opts.form then
         body = Util.encodeForm(opts.form)
         headers["Content-Type"] = "application/x-www-form-urlencoded"
+    end
+    if opts.type then
+        headers["Content-Type"] = opts.type
     end
     if body then
         headers["Content-Length"] = tostring(#body)

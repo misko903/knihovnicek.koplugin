@@ -45,6 +45,73 @@ function Util.encodeForm(form)
     return table.concat(parts, "&")
 end
 
+--- { {"b", "x y"}, {"a", "1"} } -> "b=x+y&a=1" (in the given order, as a web browser sends a form).
+function Util.formEncode(fields)
+    local parts = {}
+    for _, f in ipairs(fields) do
+        parts[#parts + 1] = (Util.urlencode(f[1]) .. "=" .. Util.urlencode(f[2])):gsub("%%20", "+")
+    end
+    return table.concat(parts, "&")
+end
+
+--- A query without quotes, brackets and the like: some catalogues would look for them or take them as operators.
+function Util.searchWords(query)
+    local s = Util.trim((query:gsub("%p", function(c)
+        return (c == "-" or c == "'" or c == ".") and c or " "
+    end)))
+    return s ~= "" and s or query
+end
+
+function Util.contains(s, part)
+    return s:find(part, 1, true) ~= nil
+end
+
+--- Text between two marks, "" when they are not there.
+function Util.between(s, open, close)
+    local _, a = s:find(open, 1, true)
+    local b = a and s:find(close, a + 1, true)
+    return b and s:sub(a + 1, b - 1) or ""
+end
+
+--- The parts of s that start with mark, each up to the next one.
+function Util.blocks(s, mark)
+    local list, pos = {}, s:find(mark, 1, true)
+    while pos do
+        local next_pos = s:find(mark, pos + 1, true)
+        list[#list + 1] = s:sub(pos, next_pos and next_pos - 1 or #s)
+        pos = next_pos
+    end
+    return list
+end
+
+function Util.addUnique(list, item)
+    for _, x in ipairs(list) do
+        if x == item then
+            return
+        end
+    end
+    list[#list + 1] = item
+end
+
+local FOLD = {
+    a = "áäÁÄ", c = "čČ", d = "ďĎ", e = "éěÉĚ", i = "íÍ", l = "ĺľĹĽ", n = "ňŇ", o = "óôöÓÔÖ", r = "ŕřŔŘ",
+    s = "šŠ", t = "ťŤ", u = "úůüÚŮÜ", y = "ýÝ", z = "žŽ",
+}
+local LETTERS = {}
+for plain, letters in pairs(FOLD) do
+    for letter in letters:gmatch("[\195-\197][\128-\191]") do
+        LETTERS[letter] = plain
+    end
+end
+
+--- Lower case without Slovak and Czech diacritics; everything but letters and digits is a space.
+function Util.fold(s)
+    s = s:gsub("[%z\1-\127]", function(c)
+        return c:match("%w") and c:lower() or " "
+    end)
+    return (s:gsub("[\195-\197][\128-\191]", LETTERS))
+end
+
 local function utf8char(c)
     if c < 0x80 then
         return string.char(c)

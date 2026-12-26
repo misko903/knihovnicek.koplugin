@@ -16,14 +16,37 @@ aplikácia [Knihovníček pre PocketBook](https://github.com/misko903/knihovnice
 
 Čo vie:
 
-- **Moje výpožičky** – zoznam aktuálnych výpožičiek z Palmknihy (s dátumom
-  vypršania); ťuknutím knihu stiahnete, otvoríte alebo zmažete,
-- **Stiahnuť nové výpožičky** – stiahne všetky e-knihy, ktoré ešte nemáte,
-- **Zmazať prepadnuté knihy** – zmaže súbory výpožičiek, ktorým skončila lehota
-  (po zapnutí **Nastavenia → Mazať prepadnuté knihy automaticky** to robí sám
-  vždy, keď sa otvorí prehliadač súborov),
-- **Hľadať v katalógu knižnice** (doplnok, nie je povinný) – vyhľadá e-knihy
-  (podľa názvu aj autora) v katalógu katalog.tsk.sk a jedným ťuknutím ich vypožičia.
+- **Moje výpožičky** – zoznam výpožičiek z Palmknihy s formátom, veľkosťou
+  a dátumom vypršania. Otvorí sa aj bez internetu. Knihu stiahnete, otvoríte alebo
+  zmažete; tú, ktorej skončila lehota, si môžete požičať znova,
+- **Stiahnuť nové výpožičky** – stiahne všetky e-knihy, ktoré ešte nemáte, a ponúkne
+  aj tie, ktoré ste zmazali a ešte neprepadli. Po výpadku Wi-Fi pokračuje, keď je
+  čítačka znova online,
+- **Končiace výpožičky** – tri dni pred koncom lehoty vás upozorní v menu pluginu,
+- **Zmazať prepadnuté knihy** – zmaže súbory výpožičiek, ktorým skončila lehota,
+- **Hľadať v katalógu knižnice** – vyhľadá e-knihy podľa názvu aj autora a pamätá si
+  posledné hľadania (dlhým podržaním hľadanie upravíte). Pri knihe ukáže popis,
+  formát a obálku, označí tie, ktoré už máte požičané, a pri knižniciach, kde sa to
+  dá zistiť, aj koľko z povolených výpožičiek máte,
+- **Požičať** – knihu požičia v knižnici, počká, kým sa objaví v Palmknihy (zvyčajne
+  asi minútu), a stiahne ju,
+- **Na neskôr** – zoznam kníh, ktoré si chcete požičať inokedy (najviac 100).
+
+## Knižnice
+
+V plugine je zoznam 331 slovenských a českých knižníc, rovnaký ako v aplikácii
+Knihovníček pre PocketBook. Knižnicu nájdete podľa mesta alebo kraja, prípadne
+zadáte adresu jej katalógu. Môžete ich mať aj viac: každá si pamätá svoje heslo
+a prepnete ich v **Moje knižnice** (dlhým podržaním knižnicu odoberiete).
+
+| Katalóg | Hľadanie | Požičanie |
+| --- | --- | --- |
+| Tritius | áno | áno, e-mailom z Palmknihy a heslom do knižnice |
+| DaWinci | áno | áno, číslom preukazu a heslom; poplatok alebo podmienky knižnice plugin ukáže vopred |
+| ARL, Knihovny.cz | áno | na webe knižnice, plugin ukáže QR kód pre mobil |
+| katalógy s overením „nie som robot“ | nie | na webe knižnice, plugin ukáže QR kód pre mobil |
+
+Novší zoznam knižníc si plugin sťahuje z GitHubu a prijme ho len s podpisom autora.
 
 Rozhranie je v slovenčine, češtine a angličtine podľa jazyka KOReaderu.
 
@@ -58,20 +81,33 @@ V menu **Knihovníček → Nastavenia** zadajte:
 | --- | --- |
 | E-mail / heslo Palmknihy | prihlásenie do účtu Palmknihy (potrebné pre výpožičky a sťahovanie) |
 | Priečinok pre stiahnuté knihy | predvolene `Knihovnicek` v domovskom priečinku KOReaderu |
-| Knižnica | katalóg, v ktorom sa hľadá a požičiava (predvolene VKMR v Trenčíne) |
-| Heslo do katalógu | nepovinné heslo do katalógu knižnice (potrebné len na vyhľadávanie v katalógu a požičiavanie z neho, na sťahovanie kníh nie je nutné); prihlasovacie meno sa preberá z e-mailu Palmknihy, preto musí byť e-mail v knižnici a v Palmknihy rovnaký |
+| Knižnica | katalóg, v ktorom sa hľadá a požičiava |
+| Číslo preukazu | len pre knižnice s katalógom DaWinci |
+| Heslo do katalógu | nepovinné heslo do katalógu knižnice (potrebné len na požičiavanie z katalógu, na hľadanie ani sťahovanie nie je nutné); v katalógoch Tritius sa prihlasovacie meno preberá z e-mailu Palmknihy, preto musí byť e-mail v knižnici a v Palmknihy rovnaký |
 
-> **Heslo do katalógu je nepovinné.** Vyhľadávanie v knižnici je len doplnok:
-> bez hesla do katalógu plugin nevie vyhľadávať, no sťahovanie vypožičaných
-> kníh funguje normálne a stačí k nemu prihlásenie do Palmknihy.
+> **Heslo do katalógu je nepovinné.** Bez neho plugin hľadá aj sťahuje
+> vypožičané knihy, len ich nevie v knižnici požičať.
 
 Údaje sa ukladajú v súbore `knihovnicek.lua` v priečinku nastavení KOReaderu
 ako obyčajný text.
 
+V nastaveniach sa dá ešte zapnúť:
+
+- **Mazať prepadnuté knihy automaticky** – vždy, keď sa otvorí prehliadač súborov,
+- **Sťahovať nové výpožičky automaticky, keď je čítačka online** – raz po
+  spustení KOReaderu; Wi-Fi kvôli tomu plugin sám nezapína,
+
+a nájdete tam aj:
+
+- **Nahlásiť chybu** – QR kód alebo odkaz na formulár na GitHube s vyplneným modelom čítačky
+  a verziami. Plugin sám nič neodosiela; stránka je verejná, heslo tam nepíšte,
+- **Zabudnúť prihlásenie** – zmaže prihlásenie do Palmknihy a všetkých knižníc, históriu
+  hľadania aj zoznam Na neskôr. Stiahnuté knihy zostanú.
+
 ## Ako sa požičiavajú e-knihy
 
-E-knihu si môžete požičať priamo na webovej stránke svojej knižnice – plugin
-potom výpožičku sama stiahne do čítačky. Návod na registráciu a požičiavanie
+E-knihu si môžete požičať priamo v plugine alebo na webovej stránke svojej
+knižnice; takú výpožičku potom stiahnete cez **Stiahnuť nové výpožičky**. Návod na registráciu a požičiavanie
 e-kníh (vrátane prepojenia knižničného účtu s Palmknihy) nájdete na webovej
 stránke vašej knižnice.
 
@@ -80,19 +116,18 @@ stránke vašej knižnice.
 Plugin zatiaľ:
 
 - pracuje len s e-knihami (audioknihy KOReader neprehráva),
-- hľadá a požičiava len v katalógoch na katalog.tsk.sk (nie v Mestskej
-  knižnici v Bratislave).
+- v katalógoch ARL a na Knihovny.cz len hľadá, požičať treba na webe knižnice.
 
 Aktívnu výpožičku, ktorej súbor zmažete, plugin skryje až do vypršania lehoty,
-takže sa už nesťahuje znova.
+takže sa už sama nesťahuje. Znova ju stiahnete na konci zoznamu Moje výpožičky.
 
 ## Vývoj
 
-Čisté moduly (`nk_util`, `nk_http`, `nk_katalog`, `nk_palmknihy`) sa dajú
-testovať obyčajným Lua bez KOReaderu:
+Čisté moduly (všetky `nk_*.lua` okrem `nk_ui_*.lua`) a priebeh obrazoviek sa dajú
+testovať v LuaJIT bez KOReaderu:
 
 ```bash
-lua tests/run.lua
+luajit tests/run.lua
 ```
 
-Používateľské rozhranie (`main.lua`) beží len v KOReaderi.
+Skutočné obrazovky bežia len v KOReaderi.

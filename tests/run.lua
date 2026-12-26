@@ -1,14 +1,14 @@
 -- Tests of the plugin's pure modules. Run from the plugin directory with
--- plain Lua / LuaJIT (no KOReader needed):
+-- LuaJIT, which KOReader uses too (no KOReader needed):
 --
---     lua tests/run.lua
+--     luajit tests/run.lua
 --
-package.path = "?.lua;" .. package.path
+package.path = "?.lua;tests/?.lua;" .. package.path
 
 -- minimal stand-in for LuaSocket's ltn12 (the real one is part of KOReader)
 package.preload["ltn12"] = function()
     return {
-        sink = { table = function(t) return function(chunk) if chunk then t[#t + 1] = chunk end return 1 end end },
+        sink = { file = function(fh) return function(c) if c then return fh:write(c) end fh:close() return 1 end end, table = function(t) return function(chunk) if chunk then t[#t + 1] = chunk end return 1 end end },
         source = { string = function(s) return function() local r = s; s = nil; return r end end },
     }
 end
@@ -107,7 +107,7 @@ Http.transport = function(reqt)
     reqt.sink(body)
     return 1, code, headers
 end
-local k = Katalog.new("vkmr", "user", "pw")
+local k = Katalog.new("https://katalog.tsk.sk/library/vkmr", "tritius", "user", "pw")
 eq(k:borrow(5), true, "borrow")
 
 -- authors of a loan
@@ -133,6 +133,11 @@ eq(rel.version, "1.4.0", "release version")
 eq(rel.url, "https://dl/z", "release asset")
 eq(Update.parseRelease({ tag_name = "v2", assets = {} }).url, nil, "release without asset")
 eq(Update.parseRelease({}), nil, "invalid release")
+
+for _i, name in ipairs({ "test_kniznice", "test_katalogy", "test_vypozicky", "test_obrazovky" }) do
+    dofile("tests/" .. name .. ".lua")
+end
+failed = failed + require("helper").failed
 
 if failed == 0 then
     print("all tests passed")
